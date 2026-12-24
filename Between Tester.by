@@ -1,0 +1,16 @@
+import ftplib
+
+host = "192.168.1.1"
+passwords = ["anonymous@example.com", "guest@example.com"]
+
+for pwd in passwords:
+    try:
+        ftp = ftplib.FTP(host, timeout=5)
+        ftp.login("anonymous", pwd)
+        print(f"Success with password: {pwd}")
+        ftp.quit()
+        break
+    except ftplib.error_perm:
+        print(f"Auth failed with: {pwd}")
+    except Exception as e:
+        print(f"Connection/other error with {pwd}: {e}")
